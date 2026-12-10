@@ -236,6 +236,10 @@ def build_multi(a, refresh=None):
         if src_asof == gcc_today().isoformat():          # current month still running: pace on finished days
             elapsed = max(1, int(src_asof[-2:]) - 1)
         D = race_data(stores, daily, targets, src_asof, elapsed, extra)
+        for code, star in (m.get("star_overrides") or {}).items():     # pin a store's ⭐ top-seller badge (name, id)
+            for st in D["stores"]:
+                if st["code"] == code.strip().upper():
+                    st["star"] = star
         D["built"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         D["tz"] = os.environ.get("ODOO_TZ") or "Asia/Riyadh"
         months[ym] = D

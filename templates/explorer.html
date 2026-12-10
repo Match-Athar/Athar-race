@@ -561,8 +561,8 @@ const monthName=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m-1,1)
 const TIERNAME=k=>({A:L2('سيارة','Car'),B:L2('جوال ذكي','Smartphone'),C:L2('آيباد','iPad'),D:L2('ساعة ذكية','Smartwatch'),E:L2('سبيكة ذهب','Gold bar')}[k]);
 const ICO={A:'🚗',B:'📱',C:'💻',D:'⌚',E:'🥇'};
 const TC={A:'--t-car',B:'--t-phone',C:'--t-ipad',D:'--t-watch',E:'--t-gold'};
-const empName=s=>{const e=s.team&&s.team[0];return e?esc(e[0]):'';};
-const empFull=s=>{const e=s.team&&s.team[0];return e?esc(e[0])+(e[1]?' · '+esc(e[1]):''):'';};
+const empName=s=>{const e=s.star||(s.team&&s.team[0]);return e?esc(e[0]):'';};
+const empFull=s=>{const e=s.star||(s.team&&s.team[0]);return e?esc(e[0])+(e[1]?' · '+esc(e[1]):''):'';};
 const carSVG=c=>`<svg width="38" height="21" viewBox="0 0 64 32" aria-hidden="true">
   <path d="M5 22 C5 19 7 18 10 17.4 L19 15.6 C21.5 11.5 24.5 9.5 29 9.5 L39 9.5 C43 9.5 46 11.5 49 15.5 L56.5 17.4 C59.5 18 61 19.2 61 22 L61 24 C61 25.2 60.2 25.6 59 25.6 L7 25.6 C5.8 25.6 5 25 5 24 Z" fill="${c}"/>
   <path d="M24.5 11.3 L38.5 11.3 C41 11.3 43 12.6 45 15.2 L24.5 15.2 Z" fill="var(--surface)"/>
