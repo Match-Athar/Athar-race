@@ -230,6 +230,8 @@ def build_multi(a, refresh=None):
                 stores, daily, targets, src_asof, extra = read_race_api(ref, _month_asof(ym, m.get("asof")))
             except Exception as e:
                 sys.exit(f"Month {ym}: sales API failed: {e}")
+        for code, tier in (m.get("prize_overrides") or {}).items():   # manual prize-tier corrections for this month
+            extra["ceiling"][code.strip().upper()] = tier
         elapsed = None
         if src_asof == gcc_today().isoformat():          # current month still running: pace on finished days
             elapsed = max(1, int(src_asof[-2:]) - 1)
