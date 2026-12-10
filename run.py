@@ -219,7 +219,7 @@ def build_multi(a, refresh=None):
     from athar.api_race import read_race_api
     from athar.master import read_master
     cfg = json.load(open(a.months, encoding="utf-8"))
-    months, winners_months = {}, []
+    months, winners_months, winners_from = {}, [], {}
     default_raw = None
     for m in cfg["months"]:
         ym, ref = m["ym"], m["ref"]
@@ -239,10 +239,11 @@ def build_multi(a, refresh=None):
         months[ym] = D
         if m.get("winners"):
             winners_months.append(ym)
+            winners_from[ym] = m.get("winners_from") or cfg.get("winners_from")   # each month reveals on its own date
         if ym == cfg["default"]:
             default_raw = (stores, daily, targets, src_asof, elapsed)
 
-    container = {"default": cfg["default"], "winnersFrom": cfg.get("winners_from"),
+    container = {"default": cfg["default"], "winnersFrom": winners_from,
                  "winnersMonths": winners_months, "monthNames": cfg.get("month_names", {}),
                  "months": months}
     os.makedirs(os.path.join(a.out, "data"), exist_ok=True)
@@ -256,7 +257,7 @@ def build_multi(a, refresh=None):
             slug = f"{calendar.month_name[int(mo)].lower()}-{y}"
             render(explorer, {**container, "default": ym}, os.path.join(a.out, f"winners-{slug}.html"), refresh)
         if winners_months:                                 # short alias -> most recent winners month
-            render(explorer, {**container, "default": winners_months[-1]}, os.path.join(a.out, "winners.html"), refresh)
+            render(explorer, {**container, "default": max(winners_months)}, os.path.join(a.out, "winners.html"), refresh)
     else:
         render(os.path.join(ROOT, "templates", "race.html"), container, os.path.join(a.out, "index.html"), refresh)
     json.dump(container, open(os.path.join(a.out, "data", "race.json"), "w", encoding="utf-8"), ensure_ascii=False)
